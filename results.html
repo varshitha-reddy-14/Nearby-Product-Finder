@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results &amp; Map — Nearleaf Nearby Product Finder</title>
+    <meta
+      name="description"
+      content="Compare nearby shops selling your searched product with interactive map pins, availability, distance, prices, and step-by-step directions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="results">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-mark">Nearleaf</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./search.html" class="nav-link">Search</a>
+          <a href="./results.html" class="nav-link is-active" aria-current="page">Results</a>
+          <a href="./about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="./search.html" class="btn btn-primary btn-sm">New Search</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            data-menu-toggle
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+        <div class="mobile-drawer-links">
+          <a href="./index.html">Home</a>
+          <a href="./search.html">Search</a>
+          <a href="./results.html" class="is-active">Results</a>
+          <a href="./about.html">About</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="data-notice" role="note">
+      <div class="container data-notice-inner">
+        <span class="data-notice-text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="11" x2="12" y2="16" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          Sample local listings shown. Real-time product availability and prices require integration with live shop or inventory data.
+        </span>
+        <a href="./about.html#live-data">Learn more</a>
+      </div>
+    </div>
+
+    <section class="refine-bar">
+      <div class="container">
+        <form id="refine-search-form" class="refine-form" autocomplete="off">
+          <div class="field-group">
+            <label for="refine-q" class="field-label">Product</label>
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+              <input
+                id="refine-q"
+                name="q"
+                type="text"
+                class="text-input"
+                placeholder="Search any product…"
+                data-product-input
+              />
+            </div>
+            <ul class="autocomplete-list" data-product-suggest></ul>
+          </div>
+
+          <div class="field-group">
+            <label for="refine-loc" class="field-label">Location</label>
+            <div class="input-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <input
+                id="refine-loc"
+                name="loc"
+                type="text"
+                class="text-input has-action"
+                placeholder="Neighborhood"
+                data-location-input
+              />
+              <button
+                type="button"
+                class="locate-inline-btn"
+                data-locate-btn
+                title="Use my current location"
+                aria-label="Use my current location"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  <circle cx="12" cy="12" r="8" />
+                </svg>
+              </button>
+            </div>
+            <ul class="autocomplete-list" data-location-suggest></ul>
+            <input type="hidden" name="lat" value="" />
+            <input type="hidden" name="lng" value="" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Update</button>
+          <a href="#comparison-section" class="btn btn-secondary">Compare prices</a>
+        </form>
+        <p class="gps-status" data-gps-status aria-live="polite" style="margin-top:6px"></p>
+      </div>
+    </section>
+
+    <main class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="results-summary" id="results-summary-text">Loading nearby shops…</div>
+
+          <div class="filter-controls">
+            <label for="filter-category" class="sr-only">Filter by category</label>
+            <select id="filter-category" class="filter-select" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+
+            <label for="filter-stock" class="sr-only">Filter by availability</label>
+            <select id="filter-stock" class="filter-select" aria-label="Filter by availability">
+              <option value="all">All availability</option>
+              <option value="available">Available only</option>
+              <option value="in_stock">In stock only</option>
+            </select>
+
+            <label for="filter-price" class="sr-only">Maximum price</label>
+            <select id="filter-price" class="filter-select" aria-label="Maximum price">
+              <option value="200">Any price</option>
+              <option value="50">Under $50</option>
+              <option value="100">Under $100</option>
+              <option value="150">Under $150</option>
+            </select>
+
+            <label for="filter-dist" class="sr-only">Maximum distance</label>
+            <select id="filter-dist" class="filter-select" aria-label="Maximum distance">
+              <option value="5">Within 5 mi</option>
+              <option value="3">Within 3 mi</option>
+              <option value="2">Within 2 mi</option>
+              <option value="1">Within 1 mi</option>
+            </select>
+
+            <label for="filter-sort" class="sr-only">Sort offers</label>
+            <select id="filter-sort" class="filter-select" aria-label="Sort offers">
+              <option value="best">Sort: Best match</option>
+              <option value="price_asc">Price: Low to high</option>
+              <option value="price_desc">Price: High to low</option>
+              <option value="dist_asc">Distance: Nearest</option>
+              <option value="rating_desc">Rating: Highest</option>
+            </select>
+
+            <button type="button" id="reset-filters-btn" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="results-layout">
+          <div class="results-list" id="results-list"></div>
+
+          <aside class="map-column" aria-label="Interactive neighborhood map">
+            <div class="map-shell">
+              <div class="map-head">
+                <span class="map-head-title">Neighborhood map</span>
+                <div class="map-controls">
+                  <button type="button" class="map-ctrl-btn" id="map-zoom-in" aria-label="Zoom in map">+</button>
+                  <button type="button" class="map-ctrl-btn" id="map-zoom-out" aria-label="Zoom out map">−</button>
+                  <button type="button" class="map-ctrl-btn" id="map-reset" aria-label="Reset map view" title="Reset view">↺</button>
+                </div>
+              </div>
+
+              <div class="map-viewport" id="map-viewport" aria-label="Drag to pan map and click shop pins">
+                <svg
+                  id="shop-map-svg"
+                  class="map-svg"
+                  viewBox="0 0 760 460"
+                  preserveAspectRatio="xMidYMid slice"
+                ></svg>
+              </div>
+
+              <div class="map-selected-bar" id="map-selected-bar"></div>
+
+              <div class="map-legend">
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background:#2b6cb0"></span> Your location
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background:#215a42"></span> Lowest price
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background:#17211c"></span> Selected shop
+                </span>
+              </div>
+            </div>
+
+            <div class="directions-card" id="directions-card" hidden></div>
+          </aside>
+        </div>
+
+        <section class="comparison-section" id="comparison-section">
+          <div class="section-head" style="margin-bottom:18px">
+            <div>
+              <h2 class="section-title" style="font-size:1.55rem">Price comparison</h2>
+              <p class="section-sub">
+                Side-by-side summary of matching shops ordered from lowest to highest sample price.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Shop</th>
+                  <th>Product</th>
+                  <th>Availability</th>
+                  <th class="num">Distance</th>
+                  <th class="num">Price</th>
+                  <th class="num">Difference</th>
+                  <th class="num">Details</th>
+                </tr>
+              </thead>
+              <tbody id="compare-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div
+      class="modal-backdrop"
+      id="shop-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shop details"
+    >
+      <div class="modal-dialog" id="shop-modal-content"></div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Nearleaf</div>
+            <p class="footer-note">
+              Interactive sample shop finder with map pins, price comparison, and route previews. Real-time availability and pricing require integration with live retail inventory data.
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Pages</div>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./search.html">Search &amp; Filters</a></li>
+              <li><a href="./results.html">Shop Results &amp; Map</a></li>
+              <li><a href="./about.html">About &amp; Data Notice</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Quick districts</div>
+            <ul class="footer-links">
+              <li><a href="./results.html?loc=Downtown">Downtown</a></li>
+              <li><a href="./results.html?loc=Midtown">Midtown</a></li>
+              <li><a href="./results.html?loc=Riverside">Riverside</a></li>
+              <li><a href="./results.html?loc=Oakwood">Oakwood</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Nearleaf · Static Nearby Product Finder</span>
+          <span>Sample inventory only — verify stock with shops before visiting</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

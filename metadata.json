@@ -1,0 +1,5 @@
+{
+  "name": "Nearleaf — Nearby Product Finder",
+  "description": "Find everyday products in stock at nearby neighborhood shops, compare local prices, inspect interactive map pins, and get walking or driving directions.",
+  "requestFramePermissions": ["geolocation"]
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Nearleaf Nearby Product Finder</title>
+    <meta
+      name="description"
+      content="Learn how Nearleaf compares nearby shops and understand why real-time product availability and pricing require live inventory data feeds."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="about">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-mark">Nearleaf</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./search.html" class="nav-link">Search</a>
+          <a href="./results.html" class="nav-link">Results</a>
+          <a href="./about.html" class="nav-link is-active" aria-current="page">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="./results.html" class="btn btn-primary btn-sm">Find Nearby</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            data-menu-toggle
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+        <div class="mobile-drawer-links">
+          <a href="./index.html">Home</a>
+          <a href="./search.html">Search</a>
+          <a href="./results.html">Results</a>
+          <a href="./about.html" class="is-active">About</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">About Nearleaf</span>
+        <h1 class="page-title">Shopping locally without the guesswork</h1>
+        <p class="page-lead">
+          Nearleaf is a lightweight, multi-page static website designed to help shoppers find which nearby stores carry an item, compare local prices, and get directions quickly.
+        </p>
+      </div>
+    </section>
+
+    <main class="section">
+      <div class="container">
+        <div class="about-grid">
+          <article class="prose">
+            <div class="callout-surface" id="live-data">
+              <h3>Live data &amp; real-time inventory notice</h3>
+              <p>
+                All shop names, product stock counts, phone numbers, prices, and distances displayed in this static site are illustrative sample records stored inside <code>script.js</code>. Real-time product availability and accurate prices require integration with live shop or inventory data feeds.
+              </p>
+            </div>
+
+            <h2>What this website includes</h2>
+            <p>
+              Built entirely with plain HTML, CSS, and vanilla JavaScript—without frameworks, bundlers, or server runtimes—Nearleaf demonstrates a complete local product discovery workflow across four linked pages:
+            </p>
+            <ul>
+              <li><strong>Home (<code>index.html</code>):</strong> Quick product search, location lookup, current-location detection, and featured local items.</li>
+              <li><strong>Search (<code>search.html</code>):</strong> Full filtering controls, category and neighborhood directories, recent searches, and saved offers stored locally in your browser.</li>
+              <li><strong>Results (<code>results.html</code>):</strong> Nearby shop cards, interactive pan/zoom street map with price pins, walking and driving route preview, price comparison table, and a shop details dialog.</li>
+              <li><strong>About (<code>about.html</code>):</strong> Methodology, live data transparency, and a locally validated shop suggestion form.</li>
+            </ul>
+
+            <h2>How live integration works in production</h2>
+            <p>
+              To turn a static finder like Nearleaf into a live neighborhood marketplace, each data layer would connect to real external services:
+            </p>
+            <ul>
+              <li><strong>Retail POS &amp; inventory feeds:</strong> Scheduled or webhook updates from local merchants to reflect true on-shelf quantities and active discounts.</li>
+              <li><strong>Geocoding &amp; routing APIs:</strong> Converting street addresses or browser coordinates into turn-by-turn walking, transit, and driving times.</li>
+              <li><strong>Store verification:</strong> Live holiday hours, phone links, and pickup reservation confirmation straight from each retailer.</li>
+            </ul>
+
+            <h2>Design principles</h2>
+            <p>
+              Every interaction focuses on clarity and speed: legible typography, tabular numerals for price alignment, explicit text labels alongside color for stock status, keyboard-friendly dialogs, and calm Leaf-fade hover states that respect reduced-motion preferences.
+            </p>
+          </article>
+
+          <aside class="form-stack">
+            <div class="card-surface">
+              <h2 style="font-size:1.3rem;margin-bottom:6px">Suggest a local shop</h2>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:18px">
+                Preview the client-side validation flow. Because this is a static demo site, submissions stay in your browser and are not sent to a server.
+              </p>
+
+              <form id="suggest-shop-form" class="form-stack" novalidate>
+                <div class="field-group">
+                  <label for="shop-name" class="field-label">Shop name</label>
+                  <input id="shop-name" type="text" class="text-input" placeholder="e.g. Maple Street Books" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="shop-district" class="field-label">Neighborhood</label>
+                  <select id="shop-district" class="select-input" required>
+                    <option value="">Choose a district</option>
+                    <option value="Downtown">Downtown</option>
+                    <option value="Midtown">Midtown</option>
+                    <option value="Riverside">Riverside</option>
+                    <option value="Oakwood">Oakwood</option>
+                    <option value="Eastside">Eastside</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="shop-details" class="field-label">Products carried (optional)</label>
+                  <textarea
+                    id="shop-details"
+                    rows="3"
+                    class="text-input"
+                    placeholder="Kitchen gear, desk lamps, athletic shoes…"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Submit suggestion</button>
+                <div id="suggest-shop-feedback" hidden></div>
+              </form>
+            </div>
+
+            <div class="card-surface">
+              <h3 style="font-size:1.08rem;margin-bottom:10px">Start exploring</h3>
+              <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:16px">
+                Jump straight into the sample catalog or compare nearby prices on the interactive map.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a href="./results.html" class="btn btn-primary btn-sm">Open results &amp; map</a>
+                <a href="./search.html" class="btn btn-secondary btn-sm">Use search filters</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">Nearleaf</div>
+            <p class="footer-note">
+              Static nearby product finder built with pure HTML, CSS, and JavaScript. Real-time stock and pricing require integration with live shop inventory feeds.
+            </p>
+          </div>
+          <div>
+            <div class="footer-heading">Pages</div>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./search.html">Search &amp; Filters</a></li>
+              <li><a href="./results.html">Shop Results &amp; Map</a></li>
+              <li><a href="./about.html">About &amp; Data Notice</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-heading">Explore items</div>
+            <ul class="footer-links">
+              <li><a href="./results.html?q=Headphones&loc=Downtown">Headphones</a></li>
+              <li><a href="./results.html?q=Desk%20Lamp&loc=Riverside">Desk lamp</a></li>
+              <li><a href="./results.html?q=Running%20Shoes&loc=Oakwood">Running shoes</a></li>
+              <li><a href="./results.html?q=Planter&loc=Eastside">Planter trio</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Nearleaf · Static Nearby Product Finder</span>
+          <span>Sample inventory only — verify stock with shops before visiting</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
